@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read full technology news coverage, analysis, and related stories on Technology News.">
+  <title>Article Details — Technology News</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M22 20h20v6H35v18h-6V26h-7z' fill='%23fff'/%3E%3C/svg%3E">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('technews_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-bs-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared Sticky Navbar -->
+  <header class="technews-navbar">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+          <span class="brand-icon-badge" aria-hidden="true">
+            <i class="bi bi-cpu-fill"></i>
+          </span>
+          <span class="brand-wordmark">Technology <span>News</span></span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3">
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="theme-toggle-btn"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode">
+            <i id="themeToggleIcon" class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+          </button>
+
+          <button
+            class="navbar-toggler border"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mainNavOffcanvas"
+            aria-controls="mainNavOffcanvas"
+            aria-label="Open navigation menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="mainNavOffcanvas" aria-labelledby="mainNavOffcanvasLabel">
+          <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2" id="mainNavOffcanvasLabel">
+              <span class="brand-icon-badge" aria-hidden="true"><i class="bi bi-cpu-fill"></i></span>
+              <span>Technology News</span>
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#mainNavOffcanvas" aria-label="Close"></button>
+          </div>
+
+          <div class="offcanvas-body align-items-lg-center justify-content-lg-between gap-3">
+            <ul class="navbar-nav gap-lg-1 mb-3 mb-lg-0 ms-lg-3">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html" data-nav-link="home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html?category=technology" data-nav-link="technology">Technology</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html?category=mobile" data-nav-link="mobile">Mobile</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html?category=ai" data-nav-link="ai">AI</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html" data-nav-link="about">About Us</a>
+              </li>
+            </ul>
+
+            <form id="navSearchForm" class="nav-search-form" role="search">
+              <i class="bi bi-search nav-search-icon" aria-hidden="true"></i>
+              <input
+                id="navSearchInput"
+                type="search"
+                class="form-control nav-search-input"
+                placeholder="Search tech news..."
+                aria-label="Search technology news">
+            </form>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4 py-lg-5">
+    <div class="container">
+      <!-- Article Loading Skeleton -->
+      <div id="articleLoading" class="article-container" aria-hidden="true">
+        <div class="skeleton-box mb-3" style="width: 240px; height: 18px;"></div>
+        <div class="skeleton-box mb-3" style="width: 110px; height: 28px; border-radius: 9999px;"></div>
+        <div class="skeleton-box mb-2" style="width: 95%; height: 38px;"></div>
+        <div class="skeleton-box mb-4" style="width: 70%; height: 38px;"></div>
+        <div class="skeleton-box mb-4" style="width: 320px; height: 20px;"></div>
+        <div class="skeleton-box mb-4" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 1rem;"></div>
+        <div class="skeleton-box mb-2" style="width: 100%; height: 18px;"></div>
+        <div class="skeleton-box mb-2" style="width: 96%; height: 18px;"></div>
+        <div class="skeleton-box mb-2" style="width: 88%; height: 18px;"></div>
+        <div class="skeleton-box mb-2" style="width: 92%; height: 18px;"></div>
+      </div>
+
+      <!-- Article Not Found State -->
+      <div id="articleError" class="empty-state-box text-center my-4 d-none">
+        <div class="topic-icon-box mx-auto mb-3">
+          <i class="bi bi-file-earmark-x" aria-hidden="true"></i>
+        </div>
+        <h1 class="h4 fw-bold mb-2">Article Not Found</h1>
+        <p class="text-secondary-custom mb-4 mx-auto" style="max-width: 440px;">
+          We couldn't retrieve that story right now. It may have been moved or is unavailable offline.
+        </p>
+        <a href="index.html" class="btn btn-tech-primary px-4 py-2">
+          <i class="bi bi-arrow-left me-2"></i>Back to Latest News
+        </a>
+      </div>
+
+      <!-- Full Article Content -->
+      <article id="articleContent" class="article-container d-none">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a id="breadcrumbCategoryLink" href="index.html" class="text-decoration-none">Technology</a></li>
+            <li id="breadcrumbArticleTitle" class="breadcrumb-item active text-truncate" style="max-width: 280px;" aria-current="page">Article</li>
+          </ol>
+        </nav>
+
+        <!-- Article Header -->
+        <header class="mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <span id="articleCategoryBadge" class="hero-badge-category">Technology</span>
+            <button id="copyLinkBtn" type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 d-inline-flex align-items-center gap-2">
+              <i class="bi bi-link-45deg fs-6" aria-hidden="true"></i>
+              <span>Copy Link</span>
+            </button>
+          </div>
+
+          <h1 id="articleTitle" class="article-title mb-3"></h1>
+
+          <div class="news-meta pb-3 border-bottom">
+            <span><i class="bi bi-person-circle me-1"></i><strong id="articleAuthor" class="text-body"></strong></span>
+            <span>&bull;</span>
+            <span><i class="bi bi-newspaper me-1"></i><span id="articleSourceName"></span></span>
+            <span>&bull;</span>
+            <span><i class="bi bi-calendar3 me-1"></i><span id="articleDate"></span></span>
+            <span>&bull;</span>
+            <span><i class="bi bi-clock me-1"></i><span id="articleReadTime"></span></span>
+          </div>
+        </header>
+
+        <!-- Hero Image -->
+        <figure class="article-hero-wrap mb-4 mb-lg-5">
+          <img id="articleHeroImg" src="" alt="" class="article-hero-img">
+        </figure>
+
+        <!-- Sanitized Full Article Body -->
+        <div id="articleBody" class="article-prose mb-4"></div>
+
+        <!-- Tags -->
+        <div id="articleTags" class="d-flex flex-wrap gap-2 mb-4 pt-3 border-top"></div>
+
+        <!-- Action Buttons -->
+        <div class="surface-card rounded-4 p-3 p-sm-4 d-flex flex-wrap align-items-center justify-content-between gap-3 mb-5">
+          <a href="index.html" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold">
+            <i class="bi bi-arrow-left me-2"></i>Back to News
+          </a>
+          <a id="originalSourceBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-tech-primary rounded-pill px-4">
+            Read Original Source <i class="bi bi-box-arrow-up-right ms-2"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Related News Section -->
+      <section class="mt-5 pt-4 border-top" aria-label="Related technology news">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <h2 class="h4 fw-bold mb-0">Related Tech Stories</h2>
+          <a href="index.html" class="footer-link fw-semibold">
+            Browse all <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div id="relatedNewsGrid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <!-- Populated dynamically by article.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="technews-footer py-5 mt-5">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-5">
+          <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="index.html">
+            <span class="brand-icon-badge" aria-hidden="true"><i class="bi bi-cpu-fill"></i></span>
+            <span class="brand-wordmark">Technology <span>News</span></span>
+          </a>
+          <p class="text-secondary-custom small mb-0" style="max-width: 380px;">
+            Your daily editorial hub for smartphones, computers, artificial intelligence, productivity apps, gadgets, and emerging tech breakthroughs.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h3 class="h6 fw-bold mb-3">Categories</h3>
+          <ul class="list-unstyled d-grid gap-2 mb-0">
+            <li><a class="footer-link" href="index.html?category=technology">Technology</a></li>
+            <li><a class="footer-link" href="index.html?category=mobile">Mobile &amp; Smartphones</a></li>
+            <li><a class="footer-link" href="index.html?category=ai">Artificial Intelligence</a></li>
+            <li><a class="footer-link" href="index.html?category=computers">Computers &amp; Hardware</a></li>
+            <li><a class="footer-link" href="index.html?category=apps">Apps &amp; Software</a></li>
+            <li><a class="footer-link" href="index.html?category=innovations">Innovations &amp; Gadgets</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h3 class="h6 fw-bold mb-3">Publication</h3>
+          <ul class="list-unstyled d-grid gap-2 mb-0">
+            <li><a class="footer-link" href="index.html">Home Feed</a></li>
+            <li><a class="footer-link" href="about.html">About Us &amp; Mission</a></li>
+            <li><a class="footer-link" href="about.html#contact-section">Newsletter &amp; Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted-custom">
+        <span>&copy; 2026 Technology News. All rights reserved.</span>
+        <span>Built with clean semantic HTML5, Bootstrap 5.3 &amp; Vanilla ES6+.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle & Modular Scripts -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/fallbackData.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/article.js"></script>
+</body>
+</html>
